@@ -24,7 +24,15 @@
         </Grid.RowDefinitions>
 
         <!-- Title Bar -->
-        <ui:TitleBar Grid.Row="0" Title="{Binding FileName, StringFormat='Export Subtitle - {0}'}" Icon="../app.ico" Height="38" Padding="12,0,8,0"/>
+        <ui:TitleBar Grid.Row="0" Icon="../app.ico" Height="38" Padding="12,0,8,0" HorizontalContentAlignment="Stretch">
+            <ui:TitleBar.CenterContent>
+                <TextBlock Text="{Binding FileName, StringFormat='Export Subtitle - {0}'}"
+                           TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center"
+                           Margin="0,0,12,0"
+                           IsHitTestVisible="False"/>
+            </ui:TitleBar.CenterContent>
+        </ui:TitleBar>
 
         <!-- Selection Toolbar -->
         <Grid Grid.Row="1" Margin="14,0,14,6" IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}}">
